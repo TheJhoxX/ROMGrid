@@ -1,13 +1,7 @@
 import type { FC } from 'react'
 import type { ExportEngine } from './export'
 
-export const CONSOLE_FRAME_STYLES = [
-    'none',
-    '3ds',
-    'dsi',
-    'umd',
-    'umd-back-disc',
-] as const
+export const CONSOLE_FRAME_STYLES = ['none', '3ds', 'dsi', 'umd'] as const
 export type ConsoleFrameStyle = (typeof CONSOLE_FRAME_STYLES)[number]
 
 export type FrameIcon = {
