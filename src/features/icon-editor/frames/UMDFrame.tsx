@@ -1,9 +1,13 @@
 import { discMaskImage, IconMask, maskStyle } from './mask'
 import type { FrameComponent } from './types'
 
-const DISC = { cx: 50, cy: 50, radius: 35.4 }
-const WINDOW = 34
-const HUB = 14.2
+// ECMA-365 (June 2005): case 64.00 × 65.00 mm, top arc R1 = 32 mm,
+// bottom arc R2 = 70 mm, corners R3 = 5 mm. The 60 mm disc is 60/64 of
+// the width. It sits ~1.5 mm below the top-arc centre so the gap under
+// the window is tighter than the centered 3 mm. Hub is ~0.42 of the window.
+const DISC = { cx: 50, cy: 51.5, radius: 45.21 }
+const WINDOW = 44.31
+const HUB = 18.5
 
 const artMask = discMaskImage(49, 0)
 const artBox = {
@@ -16,9 +20,7 @@ const artBox = {
 const circle = (cx: number, cy: number, radius: number) =>
     `M ${cx} ${cy - radius} A ${radius} ${radius} 0 1 0 ${cx} ${cy + radius} A ${radius} ${radius} 0 1 0 ${cx} ${cy - radius}`
 
-// Most of a circle. Near the base the outline opens a little, then flattens.
-// The second subpath is the window; even-odd leaves it open.
-const SHELL = `M 12 48 A 38 38 0 0 1 88 48 L 89 76 C 90 82 91 86 86 91 L 14 91 C 9 86 10 82 11 76 Z ${circle(DISC.cx, DISC.cy, WINDOW)}`
+const SHELL = `M 2.74 49.26 A 47.26 47.26 0 0 1 97.26 49.26 L 97.26 81.94 A 7.38 7.38 0 0 1 92.95 88.65 A 103.38 103.38 0 0 1 7.05 88.65 A 7.38 7.38 0 0 1 2.74 81.94 Z ${circle(DISC.cx, DISC.cy, WINDOW)}`
 
 export const UMDFrame: FrameComponent = ({ icon }) => (
     <div className='@container flex h-full w-full items-center justify-center'>
@@ -83,11 +85,11 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
                 />
                 <text
                     x={DISC.cx}
-                    y={DISC.cy - 1.55}
+                    y={DISC.cy - 2}
                     textAnchor='middle'
                     dominantBaseline='central'
                     fill='#3A7EC8'
-                    fontSize='7.2'
+                    fontSize='9.4'
                     fontWeight='400'
                     letterSpacing='0.22'
                     style={{ fontFamily: 'var(--font-sans)' }}
@@ -96,11 +98,11 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
                 </text>
                 <text
                     x={DISC.cx}
-                    y={DISC.cy + 3.9}
+                    y={DISC.cy + 5.1}
                     textAnchor='middle'
                     dominantBaseline='central'
                     fill='#8A8A8A'
-                    fontSize='1.28'
+                    fontSize='1.67'
                     fontWeight='500'
                     letterSpacing='0.18'
                     style={{ fontFamily: 'var(--font-sans)' }}
@@ -110,7 +112,7 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
                 <circle
                     cx={DISC.cx}
                     cy={DISC.cy}
-                    r='26'
+                    r='34'
                     fill='none'
                     stroke='#FFFFFF'
                     strokeWidth='3'
