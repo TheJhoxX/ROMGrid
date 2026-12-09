@@ -1,9 +1,9 @@
 import { discMaskImage, IconMask, maskStyle } from './mask'
 import type { FrameComponent } from './types'
 
-const DISC = { cx: 50, cy: 43, radius: 34.2 }
-const WINDOW = 32.4
-const HUB = 13.6
+const DISC = { cx: 50, cy: 46, radius: 33 }
+const WINDOW = 31
+const HUB = 13
 
 const artMask = discMaskImage(49, 0)
 const artBox = {
@@ -16,9 +16,9 @@ const artBox = {
 const circle = (cx: number, cy: number, radius: number) =>
     `M ${cx} ${cy - radius} A ${radius} ${radius} 0 1 0 ${cx} ${cy + radius} A ${radius} ${radius} 0 1 0 ${cx} ${cy - radius}`
 
-// Round top, short sides, chamfered lower corners, flat base. The second
-// subpath is the window; even-odd leaves it open so the artwork shows through.
-const SHELL = `M 12 44 A 38 38 0 0 1 88 44 L 88 62 Q 88 80 74 87 L 26 87 Q 12 80 12 62 Z ${circle(DISC.cx, DISC.cy, WINDOW)}`
+// Round top. The sides drift out, kick into a small foot, then meet a flat base.
+// The second subpath is the window; even-odd leaves it open.
+const SHELL = `M 50 10 C 74 10 88 22 88 44 L 88 62 C 88 72 94 78 86 86 C 78 92 64 93 50 93 C 36 93 22 92 14 86 C 6 78 12 72 12 62 L 12 44 C 12 22 26 10 50 10 Z ${circle(DISC.cx, DISC.cy, WINDOW)}`
 
 export const UMDFrame: FrameComponent = ({ icon }) => (
     <div className='@container flex h-full w-full items-center justify-center'>
@@ -58,11 +58,11 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
                 <circle
                     cx={DISC.cx}
                     cy={DISC.cy}
-                    r={WINDOW - 1.35}
+                    r={WINDOW - 0.7}
                     fill='none'
                     stroke='#000000'
-                    strokeWidth='2.2'
-                    opacity='0.16'
+                    strokeWidth='1.15'
+                    opacity='0.18'
                 />
                 <circle
                     cx={DISC.cx}
@@ -83,21 +83,34 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
                 />
                 <text
                     x={DISC.cx}
-                    y={DISC.cy}
+                    y={DISC.cy - 1.35}
                     textAnchor='middle'
                     dominantBaseline='central'
                     fill='#3A7EC8'
-                    fontSize='6.2'
-                    fontWeight='600'
-                    letterSpacing='0.4'
+                    fontSize='6.6'
+                    fontWeight='400'
+                    letterSpacing='0.22'
                     style={{ fontFamily: 'var(--font-sans)' }}
                 >
                     UMD
                 </text>
+                <text
+                    x={DISC.cx}
+                    y={DISC.cy + 3.55}
+                    textAnchor='middle'
+                    dominantBaseline='central'
+                    fill='#8A8A8A'
+                    fontSize='1.22'
+                    fontWeight='500'
+                    letterSpacing='0.18'
+                    style={{ fontFamily: 'var(--font-sans)' }}
+                >
+                    UNIVERSAL MEDIA DISC
+                </text>
                 <circle
                     cx={DISC.cx}
                     cy={DISC.cy}
-                    r='26'
+                    r='24'
                     fill='none'
                     stroke='#FFFFFF'
                     strokeWidth='3'
