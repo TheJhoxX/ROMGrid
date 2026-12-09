@@ -162,7 +162,11 @@
                     },
                     "umd": {
                         "title": "PSP UMD",
-                        "description": "PlayStation Portable UMD with a masked label and transparent center"
+                        "description": "PlayStation Portable UMD case, with the artwork behind the circular window"
+                    },
+                    "umd-back-disc": {
+                        "title": "PSP UMD (back disc)",
+                        "description": "UMD disc label, masked to a ring with a transparent center hole"
                     }
                 },
                 "export": "Export",

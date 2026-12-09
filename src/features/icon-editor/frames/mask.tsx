@@ -26,28 +26,28 @@ export const discMaskImage = (outerRadius: number, innerRadius: number) => {
     return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`
 }
 
+export const maskStyle = (maskImage: string): CSSProperties => ({
+    maskImage,
+    WebkitMaskImage: maskImage,
+    maskRepeat: 'no-repeat',
+    WebkitMaskRepeat: 'no-repeat',
+    maskPosition: 'center',
+    WebkitMaskPosition: 'center',
+    maskSize: '100% 100%',
+    WebkitMaskSize: '100% 100%',
+    maskMode: 'alpha',
+})
+
 export const IconMask = ({
     icon,
     maskImage,
     className,
     underlayClassName,
 }: IconMaskProps) => {
-    const style: CSSProperties = {
-        maskImage,
-        WebkitMaskImage: maskImage,
-        maskRepeat: 'no-repeat',
-        WebkitMaskRepeat: 'no-repeat',
-        maskPosition: 'center',
-        WebkitMaskPosition: 'center',
-        maskSize: '100% 100%',
-        WebkitMaskSize: '100% 100%',
-        maskMode: 'alpha',
-    }
-
     return (
         <div
             className={cn('relative', className)}
-            style={style}
+            style={maskStyle(maskImage)}
         >
             {underlayClassName ? <div className={underlayClassName} /> : null}
             <IconLayer icon={icon} />
