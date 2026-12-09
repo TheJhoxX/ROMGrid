@@ -1,5 +1,5 @@
 import { Jura } from 'next/font/google'
-import { discMaskImage, IconMask, maskStyle } from './mask'
+import { IconLayer } from './IconLayer'
 import type { FrameComponent } from './types'
 
 const jura = Jura({
@@ -8,15 +8,10 @@ const jura = Jura({
     display: 'swap',
 })
 
-// ECMA-365 (June 2005): case 64.00 × 65.00 mm, top arc R1 = 32 mm,
-// bottom arc R2 = 70 mm, corners R3 = 5 mm. The 60 mm disc is 60/64 of
-// the width. It sits ~1.5 mm below the top-arc centre so the gap under
-// the window is tighter than the centered 3 mm. Hub is ~0.42 of the window.
 const DISC = { cx: 50, cy: 51.5, radius: 45.21 }
 const WINDOW = 44.31
 const HUB = 18.5
 
-const artMask = discMaskImage(49, 0)
 const artBox = {
     left: `${DISC.cx - DISC.radius}%`,
     top: `${DISC.cy - DISC.radius}%`,
@@ -35,19 +30,14 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
     >
         <div className='relative aspect-square h-[100cqmin] w-[100cqmin]'>
             <div
-                className='absolute'
+                className='absolute overflow-hidden rounded-full'
                 style={artBox}
             >
-                <IconMask
-                    className='absolute inset-0'
-                    icon={icon}
-                    maskImage={artMask}
-                    underlayClassName='absolute inset-0 bg-[#2C2C2C]'
-                />
+                <div className='absolute inset-0 bg-[#2C2C2C]' />
+                <IconLayer icon={icon} />
                 <div
                     className='pointer-events-none absolute inset-0'
                     style={{
-                        ...maskStyle(artMask),
                         background:
                             'radial-gradient(circle closest-side, transparent 62%, rgba(0,0,0,0.32) 100%)',
                     }}
