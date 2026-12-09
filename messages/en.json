@@ -159,6 +159,10 @@
                     "dsi": {
                         "title": "Nintendo DSi",
                         "description": "Nintendo DSi home menu style with raised button effect"
+                    },
+                    "umd": {
+                        "title": "PSP UMD",
+                        "description": "PlayStation Portable UMD case, with the artwork behind the circular window"
                     }
                 },
                 "export": "Export",
