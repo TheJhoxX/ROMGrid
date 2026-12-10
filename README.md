@@ -43,6 +43,15 @@ ROMGrid uses the SteamGridDB public API. To search games:
 
 The key is stored in your browser's `localStorage`. It's never sent to any server other than SteamGridDB's own API (proxied through Next.js API routes to avoid CORS).
 
+### Optional support button
+
+To show a voluntary support button on the home page, set
+`BUY_ME_A_COFFEE_URL=https://buymeacoffee.com/your-profile` in your local
+`.env.local` or deployment environment before building. This is a public
+URL, not a secret. The button is hidden when the variable is missing or is
+not an HTTPS Buy Me a Coffee profile URL. Rebuild or redeploy after changing
+the value.
+
 ## Contributing
 
 Contributions are very welcome — bug reports, ideas and pull requests all count. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide.

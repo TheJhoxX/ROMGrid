@@ -8,14 +8,16 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card'
-import { Copyright, GitCommitHorizontal } from 'lucide-react'
+import { Coffee, Copyright, GitCommitHorizontal } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { getSupportUrl } from './support-url'
 
 export default function Home() {
     const t = useTranslations('home')
+    const supportUrl = getSupportUrl(process.env.BUY_ME_A_COFFEE_URL)
 
     const renderCartridge = () => (
         <div className='animate-float relative inline-block'>
@@ -122,12 +124,14 @@ export default function Home() {
                             <ul className='my-2 list-inside list-disc space-y-1'>
                                 <li>{t('support.items.bugs')}</li>
                                 <li>{t('support.items.code')}</li>
-                                <li>{t('support.items.donate')}</li>
+                                {supportUrl && (
+                                    <li>{t('support.items.donate')}</li>
+                                )}
                             </ul>
                             <p>{t('support.github')}</p>
                         </CardDescription>
                     </CardContent>
-                    <CardFooter>
+                    <CardFooter className='flex flex-wrap gap-2'>
                         <Button asChild>
                             <Link
                                 href='https://github.com/TheJhoxX/ROMGrid.git'
@@ -137,6 +141,21 @@ export default function Home() {
                                 {t('support.visitRepository')}
                             </Link>
                         </Button>
+                        {supportUrl && (
+                            <Button
+                                asChild
+                                className='bg-[#FFDD00] text-[#171717] hover:bg-[#F2CD00]'
+                            >
+                                <a
+                                    href={supportUrl}
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                >
+                                    <Coffee data-icon='inline-start' />
+                                    {t('support.buyMeACoffee')}
+                                </a>
+                            </Button>
+                        )}
                     </CardFooter>
                 </Card>
 
