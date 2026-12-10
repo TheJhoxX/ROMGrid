@@ -60,10 +60,11 @@
             "items": {
                 "bugs": "Reporting bugs and suggesting improvements",
                 "code": "Contributing to code or documentation via Pull Requests",
-                "donate": "Donating (still not available)"
+                "donate": "Supporting the project with a voluntary tip"
             },
             "github": "You can access the project on GitHub from the button below.",
-            "visitRepository": "Visit repository"
+            "visitRepository": "Visit repository",
+            "buyMeACoffee": "Buy me a coffee"
         },
         "follow": {
             "title": "Where can I follow ROMGrid progress?",
