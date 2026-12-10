@@ -160,6 +160,10 @@
                         "title": "Nintendo DSi",
                         "description": "Nintendo DSi home menu style with raised button effect"
                     },
+                    "ds": {
+                        "title": "Nintendo DS",
+                        "description": "Nintendo DS game card, with the artwork set into the front label"
+                    },
                     "umd": {
                         "title": "PSP UMD",
                         "description": "PlayStation Portable UMD case, with the artwork behind the circular window"
