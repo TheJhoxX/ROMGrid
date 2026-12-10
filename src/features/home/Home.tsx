@@ -143,8 +143,8 @@ export default function Home() {
                         </Button>
                         {supportUrl && (
                             <Button
-                                variant='outline'
                                 asChild
+                                className='bg-[#FFDD00] text-[#171717] hover:bg-[#F2CD00]'
                             >
                                 <a
                                     href={supportUrl}
