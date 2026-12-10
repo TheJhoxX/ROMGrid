@@ -13,9 +13,9 @@ const LABEL = {
     r: 9,
     cut: 44,
 }
-const HEADER = 40
+const HEADER = 48
 const FOOTER = 22
-const HEADER_DIP = 7
+const HEADER_DIP = 2
 
 const roundedRect = (x: number, y: number, w: number, h: number, r: number) => {
     const right = x + w
@@ -60,10 +60,10 @@ const chamferedLabel = (
 
 const headerBandPath = (w: number, h: number, dip: number) => {
     const notch = h - dip
-    const left = w * 0.18
-    const right = w * 0.82
-    const innerLeft = w * 0.28
-    const innerRight = w * 0.72
+    const left = w * 0.34
+    const right = w * 0.62
+    const innerLeft = w * 0.4
+    const innerRight = w * 0.54
     return [
         `M 0 0`,
         `H ${w}`,
@@ -79,11 +79,11 @@ const headerBandPath = (w: number, h: number, dip: number) => {
 
 const headerShadowPath = (w: number, h: number, dip: number) => {
     const notch = h - dip
-    const left = w * 0.18
-    const right = w * 0.82
-    const innerLeft = w * 0.28
-    const innerRight = w * 0.72
-    const depth = 5.5
+    const left = w * 0.34
+    const right = w * 0.62
+    const innerLeft = w * 0.4
+    const innerRight = w * 0.54
+    const depth = 6
     return [
         `M 0 ${h}`,
         `H ${left}`,
@@ -92,10 +92,10 @@ const headerShadowPath = (w: number, h: number, dip: number) => {
         `L ${right} ${h}`,
         `H ${w}`,
         `V ${h + depth}`,
-        `H ${right + 2}`,
-        `L ${innerRight + 1.5} ${notch + depth}`,
-        `H ${innerLeft - 1.5}`,
-        `L ${left - 2} ${h + depth}`,
+        `H ${right + 1.5}`,
+        `L ${innerRight + 1} ${notch + depth}`,
+        `H ${innerLeft - 1}`,
+        `L ${left - 1.5} ${h + depth}`,
         `H 0`,
         'Z',
     ].join(' ')
