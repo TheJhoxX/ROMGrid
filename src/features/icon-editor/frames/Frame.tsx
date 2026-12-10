@@ -17,8 +17,8 @@ export const FRAMES: Record<ConsoleFrameStyle, FrameDefinition> = {
     none: { Component: NoneFrame },
     '3ds': { Component: ThreeDSFrame },
     dsi: { Component: DSIFrame },
-    umd: { Component: UMDFrame },
     ds: { Component: DSCartridgeFrame },
+    umd: { Component: UMDFrame },
 }
 
 export type FrameProps = {

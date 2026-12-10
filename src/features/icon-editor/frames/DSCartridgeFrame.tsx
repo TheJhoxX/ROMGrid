@@ -15,7 +15,7 @@ const LABEL = {
 }
 const HEADER = 48
 const FOOTER = 22
-const HEADER_DIP = 2
+const HEADER_DIP = 4
 
 const roundedRect = (x: number, y: number, w: number, h: number, r: number) => {
     const right = x + w
@@ -60,10 +60,10 @@ const chamferedLabel = (
 
 const headerBandPath = (w: number, h: number, dip: number) => {
     const notch = h - dip
-    const left = w * 0.34
-    const right = w * 0.62
-    const innerLeft = w * 0.4
-    const innerRight = w * 0.54
+    const left = w * 0.32
+    const right = w * 0.68
+    const innerLeft = w * 0.38
+    const innerRight = w * 0.62
     return [
         `M 0 0`,
         `H ${w}`,
@@ -77,13 +77,28 @@ const headerBandPath = (w: number, h: number, dip: number) => {
     ].join(' ')
 }
 
-const headerShadowPath = (w: number, h: number, dip: number) => {
+const headerEdgePath = (w: number, h: number, dip: number) => {
     const notch = h - dip
-    const left = w * 0.34
-    const right = w * 0.62
-    const innerLeft = w * 0.4
-    const innerRight = w * 0.54
-    const depth = 6
+    const left = w * 0.32
+    const right = w * 0.68
+    const innerLeft = w * 0.38
+    const innerRight = w * 0.62
+    return [
+        `M 0 ${h}`,
+        `H ${left}`,
+        `L ${innerLeft} ${notch}`,
+        `H ${innerRight}`,
+        `L ${right} ${h}`,
+        `H ${w}`,
+    ].join(' ')
+}
+
+const headerShadowPath = (w: number, h: number, dip: number, depth: number) => {
+    const notch = h - dip
+    const left = w * 0.32
+    const right = w * 0.68
+    const innerLeft = w * 0.38
+    const innerRight = w * 0.62
     return [
         `M 0 ${h}`,
         `H ${left}`,
@@ -142,7 +157,9 @@ const tri = {
 }
 
 const headerPath = headerBandPath(LABEL.w, HEADER, HEADER_DIP)
-const shadowPath = headerShadowPath(LABEL.w, HEADER, HEADER_DIP)
+const edgePath = headerEdgePath(LABEL.w, HEADER, HEADER_DIP)
+const contactShadowPath = headerShadowPath(LABEL.w, HEADER, HEADER_DIP, 2.2)
+const softShadowPath = headerShadowPath(LABEL.w, HEADER, HEADER_DIP, 10)
 
 export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
     const uid = `ds${useId().replace(/[^a-zA-Z0-9]/g, '')}`
@@ -180,9 +197,9 @@ export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
                     </div>
                     <svg
                         className='pointer-events-none absolute inset-x-0 top-0 w-full'
-                        viewBox={`0 0 ${LABEL.w} ${HEADER + 8}`}
+                        viewBox={`0 0 ${LABEL.w} ${HEADER + 12}`}
                         style={{
-                            height: `${((HEADER + 8) / LABEL.h) * 100}%`,
+                            height: `${((HEADER + 12) / LABEL.h) * 100}%`,
                         }}
                         aria-hidden='true'
                     >
@@ -197,12 +214,17 @@ export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
                                 <stop
                                     offset='0'
                                     stopColor='#000000'
-                                    stopOpacity='0.36'
+                                    stopOpacity='0.78'
                                 />
                                 <stop
-                                    offset='0.45'
+                                    offset='0.35'
                                     stopColor='#000000'
-                                    stopOpacity='0.14'
+                                    stopOpacity='0.4'
+                                />
+                                <stop
+                                    offset='0.7'
+                                    stopColor='#000000'
+                                    stopOpacity='0.12'
                                 />
                                 <stop
                                     offset='1'
@@ -212,12 +234,25 @@ export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
                             </linearGradient>
                         </defs>
                         <path
-                            d={shadowPath}
+                            d={softShadowPath}
                             fill={`url(#${headerShade})`}
+                        />
+                        <path
+                            d={contactShadowPath}
+                            fill='#000000'
+                            fillOpacity='0.42'
                         />
                         <path
                             d={headerPath}
                             fill='#ffffff'
+                        />
+                        <path
+                            d={edgePath}
+                            fill='none'
+                            stroke='#7a7a7a'
+                            strokeWidth='1.5'
+                            strokeLinejoin='round'
+                            strokeLinecap='square'
                         />
                     </svg>
                     <div
