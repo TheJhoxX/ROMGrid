@@ -1,5 +1,5 @@
-import { IconLayer } from './IconLayer'
-import type { FrameComponent } from './types'
+import { IconLayer } from '../IconLayer'
+import type { FrameComponent } from '../types'
 
 export const DSIFrame: FrameComponent = ({ icon }) => (
     <div className='@container flex h-full w-full items-start justify-center'>

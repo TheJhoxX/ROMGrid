@@ -1,8 +1,8 @@
-import { NoneFrame } from './NoneFrame'
-import { ThreeDSFrame } from './ThreeDSFrame'
-import { DSIFrame } from './DSIFrame'
-import { UMDFrame } from './UMDFrame'
-import { DSCartridgeFrame } from './DSCartridgeFrame'
+import { NoneFrame } from './none/NoneFrame'
+import { ThreeDSFrame } from './3ds/ThreeDSFrame'
+import { DSIFrame } from './dsi/DSIFrame'
+import { UMDFrame } from './umd/UMDFrame'
+import { DSCartridgeFrame } from './ds-cartridge/DSCartridgeFrame'
 import type { ConsoleFrameStyle, FrameDefinition, FrameIcon } from './types'
 
 export { CONSOLE_FRAME_STYLES } from './types'
