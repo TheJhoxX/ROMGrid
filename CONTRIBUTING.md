@@ -46,7 +46,7 @@ Import domain types from their feature's `types.ts`, never from a route's `page.
 Frames are the highest-value contribution. To add one (`dsi`, `psp`, `umd`, `gamecube`, etc.):
 
 1. Add the id to `CONSOLE_FRAME_STYLES` in `src/features/icon-editor/frames/types.ts`.
-2. Write its `<Component>` using container-query units (`cqmin`, `cqw`, `cqh`) so it scales with the wrapper. Reference `ThreeDSFrame` in `src/features/icon-editor/frames/ThreeDSFrame.tsx`.
+2. Create a folder for the style under `src/features/icon-editor/frames/` (see `3ds/ThreeDSFrame.tsx`). Keep SVG data, geometry, and other frame-specific helpers in that folder. Use container-query units (`cqmin`, `cqw`, `cqh`) so the component scales with the wrapper.
 3. Register the frame in the `FRAMES` map in `src/features/icon-editor/frames/Frame.tsx`. If the standard export engine (`modern-screenshot`) can't reproduce it (e.g. discs needing masks / clip-path), provide a `customExport` in the registration.
 4. Add translations under `assetMaker.steps.customize.frames.<id>.title` and `.description` in `messages/en.json`.
 5. Verify it in `/uikit` (standalone playground) and in `/asset-maker` (full flow, including batch export).

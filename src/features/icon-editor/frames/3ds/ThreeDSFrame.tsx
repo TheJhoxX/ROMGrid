@@ -1,5 +1,5 @@
-import { IconLayer } from './IconLayer'
-import type { FrameComponent } from './types'
+import { IconLayer } from '../IconLayer'
+import type { FrameComponent } from '../types'
 
 export const ThreeDSFrame: FrameComponent = ({ icon }) => (
     <div className='@container h-full w-full'>

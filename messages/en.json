@@ -27,7 +27,6 @@
     "home": {
         "title": "ROMGrid",
         "description": "Generate icons for your ROMs styled like real console assets.",
-        "betaBadge": "beta",
         "whatIs": {
             "title": "What is ROMGrid?",
             "intro": "ROMGrid turns your images into ROM icons styled like the real hardware — 3DS, NDSi, PSP and more.",
@@ -162,7 +161,7 @@
                         "description": "Nintendo DSi home menu style with raised button effect"
                     },
                     "ds": {
-                        "title": "Nintendo DS",
+                        "title": "Nintendo DS Cartridge",
                         "description": "Nintendo DS game card, with the artwork set into the front label"
                     },
                     "umd": {
