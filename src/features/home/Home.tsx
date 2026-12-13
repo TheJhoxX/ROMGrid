@@ -26,12 +26,6 @@ export default function Home() {
                 alt='ROMGrid logo'
                 className='h-auto w-sm md:w-md lg:w-lg'
             />
-            <Badge
-                variant='secondary'
-                className='absolute -top-2 -right-2 rotate-12 text-sm font-bold uppercase shadow-md'
-            >
-                {t('betaBadge')}
-            </Badge>
         </div>
     )
 
