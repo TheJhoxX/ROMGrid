@@ -1,5 +1,12 @@
 export const BOX = { w: 329, h: 351 }
 const SHELL = { x: 2, y: 2, w: 325, h: 347, r: 18 }
+export const SHELL_STROKE = 1.8
+export const SHELL_BOUNDS = {
+    x: SHELL.x - SHELL_STROKE / 2,
+    y: SHELL.y - SHELL_STROKE / 2,
+    width: SHELL.w + SHELL_STROKE,
+    height: SHELL.h + SHELL_STROKE,
+}
 const BEZEL = 27
 export const LABEL = {
     x: SHELL.x + BEZEL,

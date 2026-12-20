@@ -12,7 +12,42 @@ export const artBox = {
 const circle = (cx: number, cy: number, radius: number) =>
     `M ${cx} ${cy - radius} A ${radius} ${radius} 0 1 0 ${cx} ${cy + radius} A ${radius} ${radius} 0 1 0 ${cx} ${cy - radius}`
 
-export const SHELL = `M 2.74 49.26 A 47.26 47.26 0 0 1 97.26 49.26 L 97.26 81.94 A 7.38 7.38 0 0 1 92.95 88.65 A 103.38 103.38 0 0 1 7.05 88.65 A 7.38 7.38 0 0 1 2.74 81.94 Z ${circle(DISC.cx, DISC.cy, WINDOW)}`
+const SHELL_EDGE = {
+    left: 2.74,
+    right: 97.26,
+    shoulderY: 49.26,
+    crownRadius: 47.26,
+    lowerSideY: 81.94,
+    lowerLeft: 7.05,
+    lowerRight: 92.95,
+    lowerY: 88.65,
+    cornerRadius: 7.38,
+    bellyRadius: 103.38,
+}
+export const SHELL_STROKE = 0.8
+
+const edge = SHELL_EDGE
+export const SHELL =
+    `M ${edge.left} ${edge.shoulderY} A ${edge.crownRadius} ${edge.crownRadius} 0 0 1 ${edge.right} ${edge.shoulderY} ` +
+    `L ${edge.right} ${edge.lowerSideY} A ${edge.cornerRadius} ${edge.cornerRadius} 0 0 1 ${edge.lowerRight} ${edge.lowerY} ` +
+    `A ${edge.bellyRadius} ${edge.bellyRadius} 0 0 1 ${edge.lowerLeft} ${edge.lowerY} ` +
+    `A ${edge.cornerRadius} ${edge.cornerRadius} 0 0 1 ${edge.left} ${edge.lowerSideY} Z ` +
+    circle(DISC.cx, DISC.cy, WINDOW)
+
+// The crown is a semicircle; the bottom edge is the sagitta of a circular arc.
+const crownY = edge.shoulderY - edge.crownRadius
+const halfBellyChord = (edge.lowerRight - edge.lowerLeft) / 2
+const bottomY =
+    edge.lowerY +
+    edge.bellyRadius -
+    Math.sqrt(edge.bellyRadius ** 2 - halfBellyChord ** 2)
+
+export const SHELL_BOUNDS = {
+    x: edge.left - SHELL_STROKE / 2,
+    y: crownY - SHELL_STROKE / 2,
+    width: edge.right - edge.left + SHELL_STROKE,
+    height: bottomY - crownY + SHELL_STROKE,
+}
 
 export const PSP_LOGO = [
     'M0 0 H31.156 V9.239 H1.231 V17.247 H0 V8.008 H29.925 V1.231 H0 Z',
