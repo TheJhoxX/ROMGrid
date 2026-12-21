@@ -1,4 +1,5 @@
 import { Jura } from 'next/font/google'
+import { fitFrameToSquare } from '../fit-frame'
 import { IconLayer } from '../IconLayer'
 import type { FrameComponent } from '../types'
 import {
@@ -8,6 +9,8 @@ import {
     HUB,
     PSP_LOGO,
     SHELL,
+    SHELL_BOUNDS,
+    SHELL_STROKE,
     WINDOW,
 } from './artwork'
 
@@ -17,11 +20,16 @@ const jura = Jura({
     display: 'swap',
 })
 
+const frameFit = fitFrameToSquare({ width: 100, height: 100 }, SHELL_BOUNDS)
+
 export const UMDFrame: FrameComponent = ({ icon }) => (
     <div
-        className={`@container flex h-full w-full items-center justify-center ${jura.variable}`}
+        className={`[container-type:size] relative size-full ${jura.variable}`}
     >
-        <div className='relative aspect-square h-[100cqmin] w-[100cqmin]'>
+        <div
+            className='absolute'
+            style={frameFit}
+        >
             <div
                 className='absolute overflow-hidden rounded-full'
                 style={artBox}
@@ -46,7 +54,7 @@ export const UMDFrame: FrameComponent = ({ icon }) => (
                     fill='#F3F3F3'
                     fillRule='evenodd'
                     stroke='#D0D0D0'
-                    strokeWidth='0.8'
+                    strokeWidth={SHELL_STROKE}
                     strokeLinejoin='round'
                 />
                 <circle

@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { fitFrameToSquare } from '../fit-frame'
 import { IconLayer } from '../IconLayer'
 import type { FrameComponent } from '../types'
 import {
@@ -6,6 +7,8 @@ import {
     FOOTER,
     HEADER,
     LABEL,
+    SHELL_BOUNDS,
+    SHELL_STROKE,
     contactShadowPath,
     edgePath,
     headerPath,
@@ -19,6 +22,12 @@ import {
     HEADER_DIP,
 } from './geometry'
 import { DS_LOGO_PATHS, DS_LOGO_VB } from './logo'
+
+const frameFit = fitFrameToSquare({ width: BOX.w, height: BOX.h }, SHELL_BOUNDS)
+
+// These details used the outer square's units when the drawing was 90% wide.
+// Express them in drawing-width units so they scale with the cartridge.
+const drawingUnit = (value: number) => `${value / 0.9}cqw`
 
 const dsLogoW = LABEL.w * 0.7
 const dsLogoH = (dsLogoW * DS_LOGO_VB.h) / DS_LOGO_VB.w
@@ -34,8 +43,11 @@ export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
     const headerShade = `${uid}-header-shade`
 
     return (
-        <div className='@container flex h-full w-full items-center justify-center'>
-            <div className='relative aspect-[329/351] w-[90cqmin]'>
+        <div className='[container-type:size] relative size-full'>
+            <div
+                className='@container absolute'
+                style={frameFit}
+            >
                 <svg
                     className='pointer-events-none absolute h-0 w-0 overflow-hidden'
                     aria-hidden='true'
@@ -136,18 +148,23 @@ export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
                         </svg>
                     </svg>
                     <div
-                        className='absolute inset-x-0 bottom-0 flex items-center justify-end bg-[#f7f7f5] pr-[3.2cqmin]'
-                        style={{ height: `${(FOOTER / LABEL.h) * 100}%` }}
+                        className='absolute inset-x-0 bottom-0 flex items-center justify-end bg-[#f7f7f5]'
+                        style={{
+                            height: `${(FOOTER / LABEL.h) * 100}%`,
+                            paddingRight: drawingUnit(3.2),
+                        }}
                     >
-                        <span className='text-[2.15cqmin] font-semibold tracking-[0.18em] text-[#2a2a2a]'>
+                        <span
+                            className='font-semibold tracking-[0.18em] text-[#2a2a2a]'
+                            style={{ fontSize: drawingUnit(2.15) }}
+                        >
                             NTR-XXXX-XXX
                         </span>
                     </div>
                     <div
                         className='pointer-events-none absolute inset-0'
                         style={{
-                            boxShadow:
-                                'inset 0 0.35cqmin 0.7cqmin rgba(0,0,0,0.22)',
+                            boxShadow: `inset 0 ${drawingUnit(0.35)} ${drawingUnit(0.7)} rgba(0,0,0,0.22)`,
                         }}
                     />
                 </div>
@@ -235,7 +252,7 @@ export const DSCartridgeFrame: FrameComponent = ({ icon }) => {
                         d={shellPath}
                         fill='none'
                         stroke='#2a2c30'
-                        strokeWidth='1.8'
+                        strokeWidth={SHELL_STROKE}
                         strokeLinejoin='round'
                     />
                     <path
